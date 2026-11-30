@@ -1,0 +1,24 @@
+{
+  "practices": [
+    { "id": 1, "title": "T1 - Markdown i Git", "dueDate": "2026-10-15" },
+    { "id": 2, "title": "T2 - Models de llenguatge", "dueDate": "2026-11-10" },
+    { "id": 3, "title": "T3 - Agents IA", "dueDate": "2026-12-15" }
+  ],
+  "students": [
+    { "id": 1, "name": "Aitana Ruiz", "group": "DAM1" },
+    { "id": 2, "name": "Marc Oliva", "group": "DAM1" },
+    { "id": 3, "name": "Noa Ferrer", "group": "DAM1" },
+    { "id": 4, "name": "Iván Puig", "group": "DAM2" },
+    { "id": 5, "name": "Júlia Serrat", "group": "DAM2" }
+  ],
+  "deliveries": [
+    { "studentId": 1, "practiceId": 1, "date": "2026-10-12" },
+    { "studentId": 1, "practiceId": 2, "date": "2026-11-14" },
+    { "studentId": 2, "practiceId": 1, "date": "2026-10-20" },
+    { "studentId": 2, "practiceId": 2, "date": "2026-11-09" },
+    { "studentId": 3, "practiceId": 1, "date": "2026-10-14" },
+    { "studentId": 3, "practiceId": 2, "date": "2026-11-12" },
+    { "studentId": 3, "practiceId": 3, "date": "2026-11-28" },
+    { "studentId": 4, "practiceId": 1, "date": "2026-10-10" }
+  ]
+}
