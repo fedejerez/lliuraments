@@ -11,7 +11,7 @@ lliuraments/                 # this repo's root
 ├── server.js              # Node server: static files + /api (node:http, node:fs only)
 ├── package.json           # "start": "node server.js", "test": "node --test"
 ├── data/
-│   └── lliuraments.json   # data file (gitignored)
+│   └── lliuraments.json   # seed data (committed); the app rewrites it at runtime
 ├── test/
 │   ├── core.test.js       # unit tests for the pure logic
 │   └── api.test.js        # HTTP tests against a temp copy of the data file
@@ -70,7 +70,7 @@ Errors: `400` (missing field, bad date format), `404` (unknown id), `409` (dupli
 5. **Manage students**: the teacher adds, renames and deletes students through a form and a delete button, and the table updates accordingly.
 6. **Manage practices**: the teacher adds, edits (title and due date) and deletes practices, and the table, the stats and the percentages update accordingly.
 
-## Open questions
+## Decisions
 
-1. **Undo button scope**: on every marked cell (compact icon, with `aria-label` and tooltip), or only on the *late* ones? I'd put it on every marked cell, since even an on-time delivery can be misdated.
-2. **Table density**: with a big group the grid gets wide — is a horizontally scrollable table with a frozen first column (student name) enough, or do we also want a compact per-student summary above the table?
+1. **Undo button scope**: on *every* marked cell, not only the late ones — an on-time delivery can be misdated too. The button is a compact `✕` with an `aria-label` naming the student and the practice.
+2. **Table density**: a horizontally scrollable table with the student column frozen (`position: sticky; left: 0`) is enough; the per-student totals go in a last column of the same table, so no separate summary block is needed.

@@ -4,6 +4,8 @@
   --ink: #1c2330;
   --muted: #5b6472;
   --line: #d9dee6;
+  --accent: #2f6fd0;
+  --danger: #b3261e;
   --delivered: #1f8a4c;
   --delivered-bg: #e2f3e9;
   --late: #b3701a;
@@ -14,6 +16,11 @@
 
 * {
   box-sizing: border-box;
+}
+
+/* `display: grid` below would otherwise win over the UA rule for [hidden] */
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -36,7 +43,8 @@ body {
   font-size: 1.35rem;
 }
 
-.subtitle {
+.subtitle,
+.status {
   margin: 0.25rem 0 0;
   color: var(--muted);
   font-size: 0.9rem;
@@ -51,6 +59,8 @@ main {
   font-size: 1.05rem;
 }
 
+/* ---------- grid table ---------- */
+
 .table-scroll {
   overflow-x: auto;
   background: var(--surface);
@@ -60,7 +70,8 @@ main {
 }
 
 table.grid {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   width: 100%;
   min-width: 640px;
   font-size: 0.9rem;
@@ -75,7 +86,7 @@ table.grid caption {
 
 table.grid th,
 table.grid td {
-  padding: 0.5rem 0.65rem;
+  padding: 0.45rem 0.6rem;
   border-bottom: 1px solid var(--line);
   border-right: 1px solid var(--line);
   text-align: start;
@@ -84,20 +95,47 @@ table.grid td {
 
 table.grid thead th {
   background: #eef1f6;
-  position: sticky;
-  top: 0;
+  vertical-align: bottom;
 }
 
-table.grid tbody th {
+.col-title {
+  display: block;
+  font-weight: 600;
+}
+
+.col-meta,
+.entity-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+/* frozen first column so a wide group stays readable on a phone */
+table.grid thead th:first-child,
+table.grid tbody th[scope="row"] {
   position: sticky;
   left: 0;
   background: var(--surface);
+}
+
+table.grid thead th:first-child {
+  background: #eef1f6;
+  z-index: 1;
+}
+
+table.grid tbody th[scope="row"] {
   font-weight: 600;
 }
 
-table.grid td.cell {
+td.cell {
   text-align: center;
   font-weight: 600;
+}
+
+td.cell .mark,
+td.cell .cell-btn {
+  font-weight: 700;
 }
 
 td.cell.delivered {
@@ -113,6 +151,93 @@ td.cell.late {
 td.cell.pending {
   color: var(--pending);
   background: var(--pending-bg);
+}
+
+td.totals {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+td.col-stat {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- buttons and forms ---------- */
+
+.btn {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--muted);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn.danger {
+  color: var(--danger);
+  border-color: #e8c3c0;
+}
+
+.btn.ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+.cell-btn {
+  min-inline-size: 1.6rem;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cell-btn:hover {
+  outline: 2px solid var(--accent);
+}
+
+.undo-btn {
+  margin-inline-start: 0.35rem;
+  padding: 0 0.35rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.undo-btn:hover {
+  background: rgb(28 35 48 / 0.12);
+}
+
+.cell-form {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.date-input {
+  padding: 0.2rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.85rem;
 }
 
 .legend {
@@ -148,6 +273,93 @@ td.cell.pending {
 .badge.pending {
   color: var(--pending);
   background: var(--pending-bg);
+}
+
+/* ---------- management panels ---------- */
+
+.panels {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.panels section {
+  padding: 0.9rem 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.panels h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.panels h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.entity-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.entity-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  align-items: baseline;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entity-list .btn {
+  margin-inline-start: auto;
+}
+
+.entity-list .btn + .btn {
+  margin-inline-start: 0;
+}
+
+.entity-form {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.entity-form label {
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.entity-form input {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
 }
 
 @media (prefers-contrast: more) {
