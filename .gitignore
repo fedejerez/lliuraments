@@ -1,0 +1,10 @@
+# dependencies (the app has none: node:http and node:fs only)
+node_modules/
+
+# local keys and provider config: never commit these
+.secrets/
+keys.env
+*.env
+
+# OS cruft
+.DS_Store
